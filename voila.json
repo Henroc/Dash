@@ -1,0 +1,8 @@
+{
+  "VoilaConfiguration": {
+    "enable_nbextensions": true,
+    "file_whitelist": [
+      ".*"
+    ]
+  }
+}
