@@ -9,7 +9,8 @@ def generate_timeseries_data(
     start_date: str = '2024-01-01',
     periods: int = 30,
     freq: str = 'D',
-    seed: int = 42
+    seed: int = 42,
+    include_categories: bool = True
 ) -> pd.DataFrame:
     """
     Generate sample timeseries data.
@@ -19,6 +20,7 @@ def generate_timeseries_data(
         periods: Number of periods
         freq: Frequency ('D'=daily, 'W'=weekly, 'M'=monthly)
         seed: Random seed for reproducibility
+        include_categories: If True, add Region and Product columns
 
     Returns:
         pd.DataFrame: Sample timeseries data
@@ -26,12 +28,22 @@ def generate_timeseries_data(
     np.random.seed(seed)
     dates = pd.date_range(start_date, periods=periods, freq=freq)
 
-    return pd.DataFrame({
+    df = pd.DataFrame({
         'Date': dates,
         'Revenue': np.random.randint(1000, 5000, periods),
         'Users': np.random.randint(100, 500, periods),
         'Conversion': np.random.uniform(2, 8, periods).round(2)
     })
+
+    if include_categories:
+        # Add categorical columns for filtering
+        regions = ['North', 'South', 'East', 'West']
+        products = ['Product A', 'Product B', 'Product C']
+
+        df['Region'] = np.random.choice(regions, size=periods)
+        df['Product'] = np.random.choice(products, size=periods)
+
+    return df
 
 
 def generate_metrics() -> dict:
