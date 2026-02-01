@@ -2,9 +2,7 @@
 
 import ipyvuetify as v
 import plotly.graph_objects as go
-import ipywidgets as widgets
-from typing import Any, List, Optional
-import json
+from typing import List, Optional
 
 
 def chart_card(
@@ -13,7 +11,7 @@ def chart_card(
     elevation: int = 2
 ) -> v.Card:
     """
-    Wrap a Plotly figure in a card using HTML rendering.
+    Wrap a Plotly figure in a card using FigureWidget.
 
     Args:
         figure: Plotly Figure object
@@ -21,23 +19,16 @@ def chart_card(
         elevation: Card elevation
 
     Returns:
-        v.Card: Card containing the chart as HTML
+        v.Card: Card containing the interactive chart
     """
     children = []
     if title:
         children.append(v.CardTitle(children=[title]))
 
-    # Convert figure to HTML
-    html_content = figure.to_html(
-        include_plotlyjs='cdn',
-        div_id=f'plotly-{id(figure)}',
-        config={'responsive': True}
-    )
+    # Convert to FigureWidget for proper rendering in Voila
+    figure_widget = go.FigureWidget(figure)
 
-    # Wrap in HTML widget
-    html_widget = widgets.HTML(value=html_content)
-
-    children.append(v.CardText(children=[html_widget]))
+    children.append(v.CardText(children=[figure_widget]))
 
     return v.Card(
         class_='ma-2 pa-4',
